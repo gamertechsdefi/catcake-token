@@ -1,71 +1,49 @@
-import Image from "next/image";
 import Link from "next/link";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
 import HowToBuy from "@/components/Howtobuy";
 import Faq from "@/components/Faq";
 import Tokenomics from "@/components/Tokenomics";
+import CakeScroll from "@/components/cake/CakeScroll";
+import LevelSection from "@/components/cake/LevelSection";
 import { FaTelegram, FaXTwitter } from "react-icons/fa6";
-import CopyButton from "@/components/CopyButton";
 
 const CA = "0x8489c022a10a8d2a65eb5aF2b0E4aE0191e7916D";
 
 export default function Home() {
-
   return (
-    <div>
+    <>
+      <CakeScroll />
 
-      <main className="">
-        <section className="flex flex-col items-center min-h-screen px-6">
-          <div className="flex flex-col justify-between items-center justify-center">
-             <Image src="/images/meme-landing.png" alt="CCT landing page meme" width={400} height={400} className="flex justify-end w-auto h-[75%] mt-8" />
-            <div className="text-center flex flex-col items-center mt-8">
-              <h1 className="text-yellow-400 text-6xl md:text-7xl font-bold">CATCAKE TOKEN</h1>
-              {/* <p className="text-sm md:text-lg">Everyone loves CAKE. Even the CATS</p> */}
-              <div className="flex flex-col md:flex-row gap-2 mt-2">
+      <div className="relative z-10">
+        <Hero ca={CA} />
 
-                <CopyButton address={CA} />
-              </div>
-            </div>
-
-          </div>
-          
-        </section>
-
-        <section className="flex justify-center px-6 py-16" id="about">
-          <div className="border-t-2 border-l-2 border-b-6 border-r-6 p-6 rounded-2xl flex flex-col items-center text-center max-w-4xl w-full">
-          <h1 className="text-5xl md:text-7xl text-yellow-500 mb-4">EVERYONE LOVES CAKE. EVEN THE CATS</h1>
-          <p className="pb-4 md:text-lg">Built for meme lovers and community believers, it turns playful chaos into shared hype. 
-            Everyone loves cake. Even the cats. With endless meme energy and a fun spirit, CatCake 
-            is more than a token; it is the sweet movement. </p>
-          <div className="flex gap-3">
-            <Link href="" className="font-bold bg-yellow-700 border-t-2 border-b-4 border-l-4 border-r-4 border-yellow-300 px-6 py-3 rounded-2xl">APE IN TO LOVE</Link>
-            <Link href=""></Link>
-          </div>
-          </div>
-        </section>
-
-
+        <About />
         <Tokenomics />
-
         <HowToBuy />
-
         <Faq />
 
-        <section className="flex flex-col items-center text-center px-6 py-16" id="community">
-          <h1 className="text-3xl md:text-5xl font-bold text-yellow-400">You love Cakes too?</h1>
-          <p>Join us in the Community to interact with more Cats that loves cakes</p>
-          <div className="flex flex-row justify-center gap-8 mt-8">
-            <Link href="https://x.com/catcaketoken clas"><FaXTwitter className="w-12 h-12 bg-yellow-100 text-black p-2" /></Link>
-            <Link href="https://t.me/catcaketokencct"><FaTelegram className="w-12 h-12 bg-yellow-100 text-black p-2" /></Link>
+        <LevelSection id="community" level={5}>
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+            <h3 className="font-[family-name:var(--font-chewy)] text-4xl md:text-5xl">You love Cakes too? 🍒</h3>
+            <p className="mt-2 text-red-950/80">The cake is complete. Join the Community to hang out with more Cats that love cakes.</p>
+            <div className="mt-6 flex flex-row gap-6">
+              <Link href="https://x.com/catcaketoken" target="_blank" aria-label="X / Twitter" className="btn-3d btn-dark btn-round btn-lg !p-4">
+                <FaXTwitter className="h-7 w-7" />
+              </Link>
+              <Link href="https://t.me/catcaketokencct" target="_blank" aria-label="Telegram" className="btn-3d btn-dark btn-round btn-lg !p-4">
+                <FaTelegram className="h-7 w-7" />
+              </Link>
+            </div>
           </div>
-        </section>
+        </LevelSection>
 
-      </main>
-      <footer>
-        <div>
-          <h1>CatCake Token</h1>
-          <p>© 2024 CatCake. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
+        {/* room to admire the finished cake */}
+        <footer className="px-6 pb-28 pt-[40vh] text-center text-sm text-yellow-100/70 md:pl-[8vw] md:text-left">
+          <h1 className="text-2xl text-yellow-400">CatCake Token</h1>
+          <p>© {new Date().getFullYear()} CatCake. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
   );
 }

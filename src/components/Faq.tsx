@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import LevelSection from '@/components/cake/LevelSection';
 
 type FaqItem = {
   question: string;
@@ -33,13 +34,13 @@ const faqData: FaqItem[] = [
 
 const FaqItemComponent = ({ item, isOpen, onClick }: { item: FaqItem; isOpen: boolean; onClick: () => void }) => {
   return (
-    <div className="bg-yellow-100 text-black p-6 rounded-xl shadow-md border border-gray-200" id='faq'>
+    <div className="faq-item rounded-xl border-2 border-b-[6px] border-r-[6px] border-yellow-900 bg-white p-4 text-black transition-[translate] hover:-translate-y-1 md:p-5">
       <button
         onClick={onClick}
         className="w-full flex justify-between items-center text-left"
         aria-expanded={isOpen}
       >
-        <h3 className="font-bold text-xl">{item.question}</h3>
+        <h3 className="text-lg font-bold">{item.question}</h3>
         <ChevronDown
           className={`w-6 h-6 transition-transform duration-300 ${isOpen ? 'transform rotate-180' : ''}`}
         />
@@ -59,16 +60,15 @@ const FaqItemComponent = ({ item, isOpen, onClick }: { item: FaqItem; isOpen: bo
 
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section className="bg-brown-900 py-16 px-6">
-      <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-bold mb-8 text-white">FREQUENTLY ASKED QUESTIONS</h2>
-        <div className="space-y-6 text-left">
+    <LevelSection id="faq" level={4}>
+      <div>
+        <p className="mb-5 text-center font-bold text-yellow-900/80 md:text-left">Got questions? We&apos;ve got cake.</p>
+        <div className="space-y-3 text-left">
           {faqData.map((item, index) => (
             <FaqItemComponent
               key={index}
@@ -79,7 +79,7 @@ const Faq = () => {
           ))}
         </div>
       </div>
-    </section>
+    </LevelSection>
   );
 };
 

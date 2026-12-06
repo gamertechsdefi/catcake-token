@@ -55,7 +55,7 @@ const Header: React.FC = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center  rounded-full border-2 border-black shadow-[4px_4px_0_0_rgba(0,0,1,0)] hover:-translate-y-[1px] active:translate-y-0 transition-transform text-white"
+                className="btn-3d btn-sm btn-round btn-cream h-10 w-10 !p-0 md:h-11 md:w-11"
                 aria-label={social.label}
               >
                 <social.icon className="w-5 h-5 text-black" />
@@ -99,7 +99,7 @@ const Header: React.FC = () => {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-12 h-12 flex items-center justify-center bg-cyan-200 rounded-full border-2 border-black shadow-[5px_5px_0_0_rgba(0,0,0,1)] hover:-translate-y-[1px] active:translate-y-0 transition-transform text-black"
+                className="btn-3d btn-round btn-cream h-12 w-12 !p-0"
                 aria-label={social.label}
                 onClick={toggleMenu}
               >

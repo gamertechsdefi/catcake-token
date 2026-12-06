@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Chewy, Fredoka } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import SmoothScroll from "@/components/providers/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "CATCAKE TOKEN - EARN $CAKE FOR HOLDING $CCT",
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body
         className={`${chewy.variable} ${fredoka.variable} antialiased`}
       >
+        <SmoothScroll />
         <Header />
         <main>
           {children}
